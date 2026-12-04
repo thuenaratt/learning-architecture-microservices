@@ -1,0 +1,9 @@
+server:
+  port: 8559
+spring:
+  application:
+    name: notification-service
+rocketmq:
+  name-server: 127.0.0.1:9876
+  producer:
+    group: ${spring.application.name}-group

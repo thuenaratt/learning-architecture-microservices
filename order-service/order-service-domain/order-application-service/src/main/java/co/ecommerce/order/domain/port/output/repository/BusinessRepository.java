@@ -1,4 +1,4 @@
-package co.ecommerce.order.domain.port.output;
+package co.ecommerce.order.domain.port.output.repository;
 
 import co.ecommerce.order.domain.entity.Business;
 

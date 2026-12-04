@@ -1,7 +1,7 @@
 package co.ecommerce.order.persistence.adapter;
 
 import co.ecommerce.order.domain.entity.Business;
-import co.ecommerce.order.domain.port.output.BusinessRepository;
+import co.ecommerce.order.domain.port.output.repository.BusinessRepository;
 import co.ecommerce.order.persistence.entity.BusinessEntity;
 import co.ecommerce.order.persistence.mapper.BusinessPersistenceMapper;
 import co.ecommerce.order.persistence.repository.BusinessJpaRepository;

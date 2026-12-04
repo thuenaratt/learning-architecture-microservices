@@ -1,7 +1,7 @@
 package co.ecommerce.order.persistence.adapter;
 
 import co.ecommerce.order.domain.entity.Customer;
-import co.ecommerce.order.domain.port.output.CustomerRepository;
+import co.ecommerce.order.domain.port.output.repository.CustomerRepository;
 import co.ecommerce.order.persistence.mapper.CustomerPersistenceMapper;
 import co.ecommerce.order.persistence.repository.CustomerJpaRepository;
 import lombok.RequiredArgsConstructor;

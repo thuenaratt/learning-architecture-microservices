@@ -34,6 +34,7 @@
         <module>payment-service</module>
         <module>gateway-service</module>
         <module>user-service</module>
+        <module>notification-service</module>
     </modules>
     <scm>
         <connection/>
@@ -55,6 +56,11 @@
                 <groupId>training</groupId>
                 <artifactId>common-core</artifactId>
                 <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>training</groupId>
+                <artifactId>common-rocketmq</artifactId>
+                <version>0.0.1-SNAPSHOT</version>
             </dependency>
             <dependency>
                 <groupId>training</groupId>
@@ -221,20 +227,28 @@
                     <release>${java.version}</release>
 
                     <annotationProcessorPaths>
+
+                        <!-- 1. Lombok MUST come first -->
                         <path>
                             <groupId>org.projectlombok</groupId>
                             <artifactId>lombok</artifactId>
+                            <version>${lombok.version}</version>
                         </path>
+
+                        <!-- 2. Bridge between Lombok and MapStruct -->
                         <path>
                             <groupId>org.projectlombok</groupId>
                             <artifactId>lombok-mapstruct-binding</artifactId>
                             <version>${lombok-mapstruct-binding.version}</version>
                         </path>
+
+                        <!-- 3. MapStruct processor last -->
                         <path>
                             <groupId>org.mapstruct</groupId>
                             <artifactId>mapstruct-processor</artifactId>
                             <version>${mapstruct.version}</version>
                         </path>
+
                     </annotationProcessorPaths>
                 </configuration>
             </plugin>
