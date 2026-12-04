@@ -1,4 +1,4 @@
-package co.ecommerce.rocketmq;
+package co.ecommerce.rocketmq.producer;
 
 import org.springframework.messaging.Message;
 

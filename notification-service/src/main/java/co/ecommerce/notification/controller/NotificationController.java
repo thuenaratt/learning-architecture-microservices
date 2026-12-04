@@ -1,7 +1,7 @@
 package co.ecommerce.notification.controller;
 
 import co.ecommerce.notification.dto.NotificationDto;
-import co.ecommerce.rocketmq.RocketMQProducer;
+import co.ecommerce.rocketmq.producer.RocketMQProducer;
 import lombok.RequiredArgsConstructor;
 import org.apache.rocketmq.common.message.MessageConst;
 import org.springframework.http.HttpStatus;

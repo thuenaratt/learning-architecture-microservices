@@ -1,6 +1,6 @@
 #change service running
 server:
-  port: 8556
+  port: 8554
   forward-headers-strategy: framework
 
 spring:
