@@ -1,6 +1,6 @@
 package co.ecommerce.user.service;
 
-import co.ecommerce.restapi.exception.dto.PageResponse;
+import co.ecommerce.core.PageResponse;
 import co.ecommerce.user.dto.UserCreateRequest;
 import co.ecommerce.user.dto.UserResponse;
 import co.ecommerce.user.dto.UserUpdateRequest;
