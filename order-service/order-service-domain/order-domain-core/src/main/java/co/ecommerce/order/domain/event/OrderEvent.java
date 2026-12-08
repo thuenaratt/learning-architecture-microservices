@@ -1,10 +1,11 @@
 package co.ecommerce.order.domain.event;
 
+import co.ecommerce.order.domain.event.DomainEvent;
 import co.ecommerce.order.domain.entity.Order;
 
 import java.time.ZonedDateTime;
 
-public class OrderEvent implements DomainEvent<Order>{
+public abstract class OrderEvent implements DomainEvent<Order> {
     private final Order order;
     private final ZonedDateTime createdAt;
 

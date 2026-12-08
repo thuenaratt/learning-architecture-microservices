@@ -1,16 +1,19 @@
 package co.ecommerce.order.domain.dto;
 
+import co.ecommerce.order.domain.valueobject.BusinessId;
+import co.ecommerce.order.domain.valueobject.CustomerId;
+import co.ecommerce.order.domain.valueobject.Money;
+import co.ecommerce.order.domain.valueobject.StreetAddress;
+
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.UUID;
 
-//if dto type is command use name react
 public record CreateOrderCommand(
         UUID customerId,
         UUID businessId,
-        CommandOrderAddress deliveryAddress,
         BigDecimal price,
+        CommandOrderAddress deliveryAddress,
         List<CommandOrderItem> items
-
 ) {
 }

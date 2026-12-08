@@ -8,7 +8,6 @@ import lombok.Setter;
 import java.math.BigDecimal;
 import java.util.UUID;
 
-
 @Getter
 @Setter
 @NoArgsConstructor
@@ -16,8 +15,8 @@ import java.util.UUID;
 @Table(name = "order_items")
 @IdClass(OrderItemIdEntity.class)
 public class OrderItemEntity {
+
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
     @Id
@@ -29,5 +28,4 @@ public class OrderItemEntity {
     private Integer quantity;
     private BigDecimal price;
     private BigDecimal subTotal;
-
 }

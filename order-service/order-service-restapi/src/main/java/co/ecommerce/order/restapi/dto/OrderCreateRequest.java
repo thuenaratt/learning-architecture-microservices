@@ -2,7 +2,6 @@ package co.ecommerce.order.restapi.dto;
 
 import jakarta.validation.constraints.NotNull;
 import lombok.Builder;
-import org.springframework.web.bind.annotation.RestController;
 
 import java.math.BigDecimal;
 import java.util.List;

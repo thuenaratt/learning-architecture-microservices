@@ -1,6 +1,7 @@
 package co.ecommerce.order;
 
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.cloud.context.config.annotation.RefreshScope;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.jwt.Jwt;
@@ -12,20 +13,10 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/nacos/config")
-@RefreshScope
 @RequiredArgsConstructor
 public class NacosConfigController {
 
-    private final NacosConfigProps nacosConfigProps;
-
-//    @Value("${service.name}")
-//    private String serviceName;
-//
-//    @Value("${service.info}")
-//    private String serviceInfo;
-//
-//    @Value("${service.version}")
-//    private String serviceVersion;
+   private final NacosConfigProps nacosConfigProps;
 
     @GetMapping
     public Map<String, Object> getConfig() {
@@ -46,4 +37,5 @@ public class NacosConfigController {
                 "accessToken", jwt.getTokenValue()
         );
     }
+
 }

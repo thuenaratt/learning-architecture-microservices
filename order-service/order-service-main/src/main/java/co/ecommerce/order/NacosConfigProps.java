@@ -14,7 +14,7 @@ import org.springframework.context.annotation.Configuration;
 public class NacosConfigProps {
 
     private String name;
-    private String BasicInfo;
+    private String basicInfo;
     private String version;
 
 }

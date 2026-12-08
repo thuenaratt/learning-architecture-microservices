@@ -1,12 +1,11 @@
 package co.ecommerce.order.persistence.mapper;
 
-import co.ecommerce.order.domain.entity.Business;
-import co.ecommerce.order.domain.entity.Product;
 import co.ecommerce.order.domain.valueobject.BusinessId;
 import co.ecommerce.order.domain.valueobject.Money;
 import co.ecommerce.order.domain.valueobject.ProductId;
+import co.ecommerce.order.domain.entity.Business;
+import co.ecommerce.order.domain.entity.Product;
 import co.ecommerce.order.persistence.entity.BusinessEntity;
-
 import co.ecommerce.persistence.business.exception.BusinessPersistenceException;
 import org.mapstruct.Mapper;
 
@@ -41,4 +40,5 @@ public interface BusinessPersistenceMapper {
                 .active(businessEntity.getBusinessActive())
                 .build();
     }
+
 }

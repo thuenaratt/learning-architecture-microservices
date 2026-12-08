@@ -5,12 +5,15 @@ import co.ecommerce.order.domain.service.OrderDomainServiceImpl;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-//1. add annotation (call annotation base)
-//2. java base method like write Java code
+// How to configure bean
+// 1. Annotation based
+// 2. Java based (method)
 @Configuration
 public class BeanConfiguration {
+
     @Bean
-    public OrderDomainService orderDomainService(){
+    public OrderDomainService orderDomainService() {
         return new OrderDomainServiceImpl();
     }
+
 }

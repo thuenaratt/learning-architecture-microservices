@@ -13,15 +13,12 @@ import java.util.UUID;
 @Entity
 @Table(name = "order_addresses")
 public class OrderAddressEntity {
-
     @Id
-//    @GeneratedValue(strategy = GenerationType.UUID)
-    private UUID Id;
+    private UUID id;
     private String street;
     private String postalCode;
     private String city;
 
     @OneToOne(mappedBy = "orderAddress")
     private OrderEntity order;
-
 }

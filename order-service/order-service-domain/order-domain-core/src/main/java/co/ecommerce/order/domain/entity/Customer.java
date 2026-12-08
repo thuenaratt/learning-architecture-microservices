@@ -1,8 +1,9 @@
 package co.ecommerce.order.domain.entity;
 
+import co.ecommerce.order.domain.entity.AggregateRoot;
 import co.ecommerce.order.domain.valueobject.CustomerId;
 
-public class Customer extends AggregateRoot<CustomerId>{
+public class Customer extends AggregateRoot<CustomerId> {
     private final String username;
     private final String familyName;
     private final String givenName;
@@ -12,6 +13,10 @@ public class Customer extends AggregateRoot<CustomerId>{
         username = builder.username;
         familyName = builder.familyName;
         givenName = builder.givenName;
+    }
+
+    public static Builder builder() {
+        return new Builder();
     }
 
     public String getUsername() {
@@ -26,10 +31,6 @@ public class Customer extends AggregateRoot<CustomerId>{
         return givenName;
     }
 
-    public static Builder builder() {
-        return new Builder();
-    }
-
 
     public static final class Builder {
         private CustomerId id;
@@ -38,10 +39,6 @@ public class Customer extends AggregateRoot<CustomerId>{
         private String givenName;
 
         private Builder() {
-        }
-
-        public static Builder builder() {
-            return new Builder();
         }
 
         public Builder id(CustomerId val) {

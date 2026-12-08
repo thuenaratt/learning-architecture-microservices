@@ -1,16 +1,12 @@
 package co.ecommerce.order.domain.entity;
 
+import co.ecommerce.order.domain.entity.BaseEntity;
 import co.ecommerce.order.domain.valueobject.Money;
 import co.ecommerce.order.domain.valueobject.ProductId;
 
-public class Product extends BaseEntity<ProductId>{
+public class Product extends BaseEntity<ProductId> {
     private String name;
     private Money price;
-
-    public void updateWithConfirmedNameAndPrice(String name, Money price) {
-        this.name = name;
-        this.price = price;
-    }
 
     public String getName() {
         return name;
@@ -18,6 +14,11 @@ public class Product extends BaseEntity<ProductId>{
 
     public Money getPrice() {
         return price;
+    }
+
+    public void updateConfirmedNameAndPrice(String name, Money price) {
+        this.name = name;
+        this.price = price;
     }
 
     private Product(Builder builder) {

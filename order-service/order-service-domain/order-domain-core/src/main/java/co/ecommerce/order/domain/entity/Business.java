@@ -1,13 +1,13 @@
 package co.ecommerce.order.domain.entity;
 
+import co.ecommerce.order.domain.entity.AggregateRoot;
 import co.ecommerce.order.domain.valueobject.BusinessId;
 
 import java.util.List;
 
 public class Business extends AggregateRoot<BusinessId> {
-
     private final List<Product> products;
-    private boolean active;
+    private final boolean active;
 
     public List<Product> getProducts() {
         return products;

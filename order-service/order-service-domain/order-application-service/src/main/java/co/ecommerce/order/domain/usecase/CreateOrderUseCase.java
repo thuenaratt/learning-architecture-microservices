@@ -1,5 +1,8 @@
 package co.ecommerce.order.domain.usecase;
 
+import co.ecommerce.order.domain.valueobject.BusinessId;
+import co.ecommerce.order.domain.valueobject.Money;
+import co.ecommerce.order.domain.valueobject.ProductId;
 import co.ecommerce.order.domain.dto.CreateOrderCommand;
 import co.ecommerce.order.domain.dto.CreateOrderResult;
 import co.ecommerce.order.domain.entity.Business;
@@ -8,23 +11,19 @@ import co.ecommerce.order.domain.entity.Product;
 import co.ecommerce.order.domain.event.OrderCreatedEvent;
 import co.ecommerce.order.domain.exception.OrderDomainException;
 import co.ecommerce.order.domain.mapper.OrderDomainMapper;
-import co.ecommerce.order.domain.port.output.Publisher.OrderCreatedMessagePublisher;
+import co.ecommerce.order.domain.port.output.publisher.OrderCreatedMessagePublisher;
 import co.ecommerce.order.domain.port.output.repository.BusinessRepository;
 import co.ecommerce.order.domain.port.output.repository.CustomerRepository;
 import co.ecommerce.order.domain.port.output.repository.OrderRepository;
 import co.ecommerce.order.domain.service.OrderDomainService;
-import co.ecommerce.order.domain.valueobject.BusinessId;
-import co.ecommerce.order.domain.valueobject.Money;
-import co.ecommerce.order.domain.valueobject.ProductId;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
 
-
 @Component
-@Slf4j // logging
+@Slf4j
 @RequiredArgsConstructor
 public class CreateOrderUseCase {
 
@@ -64,8 +63,10 @@ public class CreateOrderUseCase {
         log.info("Found business: {}", business);
 
         // Invoke order domain logic
+        log.info("Invoke order domain logic: {}", createOrderCommand);
         Order order = orderDomainMapper.createOrderCommandToOrder(createOrderCommand);
         log.info("Order price: {}", order.getPrice().getAmount());
+        log.info("Order street address: {}", order.getDeliveryAddress().street());
         OrderCreatedEvent orderCreatedEvent = orderDomainService.validateAndInitiateOrder(order, business);
         log.info("Order created event: {}", orderCreatedEvent.getOrder().getId());
 

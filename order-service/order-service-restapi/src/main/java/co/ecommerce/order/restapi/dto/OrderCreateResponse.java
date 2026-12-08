@@ -7,5 +7,5 @@ import java.util.UUID;
 @Builder
 public record OrderCreateResponse(
         UUID orderId
-){
+) {
 }

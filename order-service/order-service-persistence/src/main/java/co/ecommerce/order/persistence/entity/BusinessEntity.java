@@ -1,6 +1,5 @@
 package co.ecommerce.order.persistence.entity;
 
-
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.IdClass;
@@ -11,6 +10,7 @@ import lombok.Setter;
 
 import java.math.BigDecimal;
 import java.util.UUID;
+
 @Getter
 @Setter
 @NoArgsConstructor
@@ -23,6 +23,7 @@ public class BusinessEntity {
 
     @Id
     private UUID productId;
+
     private Boolean businessActive;
 
     private String productName;

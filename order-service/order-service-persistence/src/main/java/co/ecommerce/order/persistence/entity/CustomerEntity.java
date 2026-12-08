@@ -16,7 +16,7 @@ import java.util.UUID;
 @Table(name = "customers")
 public class CustomerEntity {
     @Id
-    private UUID Id;
+    private UUID id;
     private String username;
     private String familyName;
     private String givenName;

@@ -10,22 +10,23 @@ import java.math.BigDecimal;
 import java.util.List;
 import java.util.UUID;
 
+// JPA Entity must be POJO (Plain Old Java Object) class
 @Getter
 @Setter
 @NoArgsConstructor
-@Entity //to create table name = order
+@Entity // Create table name = order
 @Table(name = "orders")
 public class OrderEntity {
     @Id
-    @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
     private UUID customerId;
+
     private UUID businessId;
 
     private BigDecimal price;
 
-    @OneToMany(mappedBy = "order", cascade = CascadeType.ALL)
+    @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
     private List<OrderItemEntity> items;
 
     @OneToOne(cascade = CascadeType.ALL)
@@ -33,9 +34,9 @@ public class OrderEntity {
 
     private UUID trackingId;
 
-    @Enumerated(EnumType.ORDINAL)
+    @Enumerated(EnumType.STRING)
     private OrderStatus orderStatus;
-    private String failureMessages; //message1;message2
 
+    private String failureMessages; // message1;message2
 
 }

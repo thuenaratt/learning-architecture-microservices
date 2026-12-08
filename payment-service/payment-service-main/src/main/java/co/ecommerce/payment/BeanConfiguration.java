@@ -1,7 +1,7 @@
 package co.ecommerce.payment;
 
-import co.ecommerce.payment.domain.service.PaymentDomainService;
-import co.ecommerce.payment.domain.service.PaymentDomainServiceImpl;
+import co.ecommerce.payment.domain.PaymentDomainService;
+import co.ecommerce.payment.domain.PaymentDomainServiceImpl;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
